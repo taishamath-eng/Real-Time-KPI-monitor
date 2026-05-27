@@ -1,6 +1,11 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
 
-export function useSSE(url) {
+// In dev: VITE_API_URL is empty → Vite proxy forwards /stream to localhost:8000
+// In prod: VITE_API_URL is the Railway backend URL e.g. https://xyz.railway.app
+const API_BASE = import.meta.env.VITE_API_URL || ''
+
+export function useSSE(path) {
+  const url = `${API_BASE}${path}`
   const [data, setData]           = useState(null)
   const [status, setStatus]       = useState('connecting') // connecting | live | paused | error
   const [isPaused, setIsPaused]   = useState(false)
@@ -17,7 +22,7 @@ export function useSSE(url) {
         esRef.current.close()
       }
 
-      const es = new EventSource(url)
+      const es = new EventSource(`${API_BASE}${path}`)
       esRef.current = es
 
       es.onopen = () => {
