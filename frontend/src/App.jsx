@@ -315,7 +315,7 @@ export default function App() {
 
             {/* Data source attribution */}
             <footer className="text-center text-[#334155] text-xs py-2">
-              Live data: Binance WebSocket aggTrade streams · BTC ETH BNB SOL ADA XRP AVAX DOT DOGE MATIC · 3 s window
+              Live data: Kraken WebSocket trade streams · BTC ETH SOL ADA XRP AVAX DOT DOGE LINK ATOM · 3 s window
             </footer>
           </>
         )}
